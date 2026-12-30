@@ -37,7 +37,13 @@
   }
   a.card:hover { border-color: var(--accent); transform: translateY(-2px); }
   a.card:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-  .card h3 { margin: 0 0 6px; font-size: 1.1rem; color: var(--accent); }
+  .card h3 {
+    display: flex; align-items: center; gap: 12px;
+    margin: 0 0 10px; font-size: 1.1rem; color: var(--accent);
+  }
+  .card img { flex: none; width: 40px; height: 40px; }
+  /* The owl has no background of its own, so it needs a light one in dark mode. */
+  .card img.plate { background: #fff; border-radius: 9px; padding: 3px; }
   .card p { margin: 0; color: var(--muted); font-size: .93rem; }
   .tag {
     display: inline-block; margin-top: 10px; font-size: .75rem; color: var(--muted);
@@ -54,10 +60,10 @@
     <p>All the college apps in one place. Choose one to open it.</p>
   </header>
 
-  <h2>Students</h2>
+  <h2>Student Data</h2>
   <div class="grid">
     <a class="card" href="https://telemachus.vercel.app">
-      <h3>Telemachus</h3>
+      <h3><img src="icons/telemachus.svg" alt="" width="40" height="40" class="plate">Telemachus</h3>
       <p>The student register: entered once, carried forward every semester, with attendance, mentors and backlog lists.</p>
       <span class="tag">Sign-in and approval needed</span>
     </a>
@@ -66,7 +72,7 @@
   <h2>Teaching</h2>
   <div class="grid">
     <a class="card" href="https://quizzine.vercel.app">
-      <h3>Quizzine</h3>
+      <h3><img src="icons/quizzine.svg" alt="" width="40" height="40">Quizzine</h3>
       <p>Quizzes, surveys and peer-reviewed writing, shared by link or QR code and marked on submission.</p>
     </a>
   </div>
@@ -74,15 +80,15 @@
   <h2>Timetable and exams</h2>
   <div class="grid">
     <a class="card" href="https://timetable-studio-plus.vercel.app/">
-      <h3>Timetable Studio</h3>
+      <h3><img src="icons/timetable-studio.svg" alt="" width="40" height="40">Timetable Studio</h3>
       <p>Clash-free timetables for the NEP four-year undergraduate structure.</p>
     </a>
     <a class="card" href="https://ourbee.github.io/hallmap/">
-      <h3>HallMap</h3>
+      <h3><img src="icons/hallmap.svg" alt="" width="40" height="40">HallMap</h3>
       <p>Exam seating arrangements, from top sheets to printable room sheets.</p>
     </a>
     <a class="card" href="https://ourbee.github.io/invigiroster/">
-      <h3>InvigiRoster</h3>
+      <h3><img src="icons/invigiroster.svg" alt="" width="40" height="40">InvigiRoster</h3>
       <p>Fair invigilation duty rosters for exam centres. Works with HallMap.</p>
     </a>
   </div>
@@ -90,11 +96,11 @@
   <h2>Reports and promotion</h2>
   <div class="grid">
     <a class="card" href="https://event-report-studio.vercel.app">
-      <h3>Event Report Studio</h3>
+      <h3><img src="icons/event-report-studio.svg" alt="" width="40" height="40">Event Report Studio</h3>
       <p>Turns event notices, attendance sheets and photos into a formal report in Word and PDF.</p>
     </a>
     <a class="card" href="https://ourbee.github.io/cas-api-tracker/">
-      <h3>CAS API Tracker</h3>
+      <h3><img src="icons/cas.svg" alt="" width="40" height="40">CAS API Tracker</h3>
       <p>API score for CAS promotion in West Bengal Government-aided colleges, with evidence and dossier.</p>
     </a>
   </div>
