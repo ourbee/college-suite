@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>College Suite</title>
+<meta name="description" content="One page for all the college apps: students, timetables, exams, quizzes, reports and CAS.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f3a5f'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='16' fill='%23fff' text-anchor='middle'%3ECS%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #f6f4ef; --card: #ffffff; --ink: #1c2330; --muted: #5b6475;
+    --line: #e2ddd2; --accent: #1f3a5f;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #12161d; --card: #1a202a; --ink: #e9e6df; --muted: #9ea7b8;
+      --line: #2b3442; --accent: #8fb4e6;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 960px; margin: 0 auto; padding: 48px 20px 40px; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-size: 2.4rem; margin: 0; color: var(--accent); }
+  header p { margin: 8px 0 0; color: var(--muted); }
+  h2 {
+    font-size: .8rem; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--muted); margin: 36px 0 12px; border-bottom: 1px solid var(--line); padding-bottom: 6px;
+  }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 14px; }
+  a.card {
+    display: block; background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+    padding: 18px; text-decoration: none; color: inherit;
+    transition: border-color .15s, transform .15s;
+  }
+  a.card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  a.card:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .card h3 { margin: 0 0 6px; font-size: 1.1rem; color: var(--accent); }
+  .card p { margin: 0; color: var(--muted); font-size: .93rem; }
+  .tag {
+    display: inline-block; margin-top: 10px; font-size: .75rem; color: var(--muted);
+    border: 1px solid var(--line); border-radius: 99px; padding: 1px 9px;
+  }
+  footer { margin-top: 44px; color: var(--muted); font-size: .85rem; }
+  @media (prefers-reduced-motion: reduce) { a.card { transition: none; } a.card:hover { transform: none; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>College Suite</h1>
+    <p>All the college apps in one place. Choose one to open it.</p>
+  </header>
+
+  <h2>Students</h2>
+  <div class="grid">
+    <a class="card" href="https://telemachus.vercel.app">
+      <h3>Telemachus</h3>
+      <p>The student register: entered once, carried forward every semester, with attendance, mentors and backlog lists.</p>
+      <span class="tag">Sign-in and approval needed</span>
+    </a>
+  </div>
+
+  <h2>Teaching</h2>
+  <div class="grid">
+    <a class="card" href="https://quizzine.vercel.app">
+      <h3>Quizzine</h3>
+      <p>Quizzes, surveys and peer-reviewed writing, shared by link or QR code and marked on submission.</p>
+    </a>
+  </div>
+
+  <h2>Timetable and exams</h2>
+  <div class="grid">
+    <a class="card" href="https://timetable-studio-plus.vercel.app/">
+      <h3>Timetable Studio</h3>
+      <p>Clash-free timetables for the NEP four-year undergraduate structure.</p>
+    </a>
+    <a class="card" href="https://ourbee.github.io/hallmap/">
+      <h3>HallMap</h3>
+      <p>Exam seating arrangements, from top sheets to printable room sheets.</p>
+    </a>
+    <a class="card" href="https://ourbee.github.io/invigiroster/">
+      <h3>InvigiRoster</h3>
+      <p>Fair invigilation duty rosters for exam centres. Works with HallMap.</p>
+    </a>
+  </div>
+
+  <h2>Reports and promotion</h2>
+  <div class="grid">
+    <a class="card" href="https://event-report-studio.vercel.app">
+      <h3>Event Report Studio</h3>
+      <p>Turns event notices, attendance sheets and photos into a formal report in Word and PDF.</p>
+    </a>
+    <a class="card" href="https://ourbee.github.io/cas-api-tracker/">
+      <h3>CAS API Tracker</h3>
+      <p>API score for CAS promotion in West Bengal Government-aided colleges, with evidence and dossier.</p>
+    </a>
+  </div>
+
+  <footer>Created by Ritwik Balo.</footer>
+</main>
+</body>
+</html>
