@@ -20,36 +20,84 @@
   * { box-sizing: border-box; }
   body {
     margin: 0; background: var(--bg); color: var(--ink);
-    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font: 1rem/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   }
-  main { max-width: 960px; margin: 0 auto; padding: 48px 20px 40px; }
-  h1 { font-family: Georgia, "Times New Roman", serif; font-size: 2.4rem; margin: 0; color: var(--accent); }
-  header p { margin: 8px 0 0; color: var(--muted); }
-  h2 {
-    font-size: .8rem; letter-spacing: .1em; text-transform: uppercase;
-    color: var(--muted); margin: 36px 0 12px; border-bottom: 1px solid var(--line); padding-bottom: 6px;
-  }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 14px; }
+  h1, h2, h3, p { margin: 0; }
+  h1 { font: 700 2.2rem/1.05 Georgia, "Times New Roman", serif; color: var(--accent); }
+  header p { margin-top: 10px; color: var(--muted); }
+  h2 { font-size: .9rem; font-weight: 600; line-height: 1.3; color: var(--muted); margin-bottom: 8px; }
+
+  /* Phone: one column, icon beside the text. */
+  main { padding: 28px 16px 20px; display: grid; gap: 24px; }
+  .cards { display: grid; gap: 10px; }
   a.card {
-    display: block; background: var(--card); border: 1px solid var(--line); border-radius: 10px;
-    padding: 18px; text-decoration: none; color: inherit;
+    display: grid; grid-template-columns: 44px 1fr; column-gap: 14px; align-content: start;
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 14px; text-decoration: none; color: inherit;
     transition: border-color .15s, transform .15s;
   }
   a.card:hover { border-color: var(--accent); transform: translateY(-2px); }
   a.card:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-  .card h3 {
-    display: flex; align-items: center; gap: 12px;
-    margin: 0 0 10px; font-size: 1.1rem; color: var(--accent);
-  }
-  .card img { flex: none; width: 40px; height: 40px; }
+  .card img { width: 44px; height: 44px; grid-row: 1 / span 3; }
   /* The owl has no background of its own, so it needs a light one in dark mode. */
-  .card img.plate { background: #fff; border-radius: 9px; padding: 3px; }
-  .card p { margin: 0; color: var(--muted); font-size: .93rem; }
-  .tag {
-    display: inline-block; margin-top: 10px; font-size: .75rem; color: var(--muted);
-    border: 1px solid var(--line); border-radius: 99px; padding: 1px 9px;
+  .card img.plate { background: #fff; border-radius: 10px; padding: 3px; }
+  .card h3 { font-size: 1.1rem; line-height: 1.25; color: var(--accent); }
+  .card p { margin-top: 4px; color: var(--muted); font-size: .9rem; }
+  .card .note { font-size: .8rem; color: var(--ink); }
+  footer { color: var(--muted); font-size: .85rem; }
+
+  /* Computer: everything fits in the window, whatever its height. */
+  @media (min-width: 640px) {
+    main {
+      min-height: 100vh; min-height: 100dvh; max-width: 1320px; margin: 0 auto;
+      padding: clamp(12px, 3vh, 40px) clamp(20px, 3vw, 48px);
+      grid-template-columns: repeat(6, 1fr);
+      gap: clamp(8px, 2vh, 24px) 14px; align-content: center;
+    }
+    header, .exams, .reports, footer { grid-column: 1 / -1; }
+    .students, .teaching { grid-column: span 3; }
+    section { display: flex; flex-direction: column; }
+    h2 { margin-bottom: 6px; }
+    .cards { flex: 1; gap: 14px; grid-auto-flow: column; grid-auto-columns: 1fr; }
+    a.card { min-height: min(17vh, 170px); padding: clamp(8px, 1.8vh, 16px) 14px; column-gap: 12px; }
   }
-  footer { margin-top: 44px; color: var(--muted); font-size: .85rem; }
+
+  /* Wide enough for four across: the title takes the first of eight places. */
+  @media (min-width: 960px) {
+    main {
+      grid-template-columns: repeat(4, 1fr);
+      column-gap: 18px;
+    }
+    header { grid-column: 1; align-self: center; padding-right: 12px; }
+    h1 { font-size: clamp(2.2rem, 3.6vw, 3.4rem); }
+    .exams { grid-column: span 3; }
+    .students, .teaching { grid-column: span 1; }
+    .reports { grid-column: span 2; }
+    .cards { gap: 18px; }
+    a.card { display: block; min-height: min(32vh, 270px); padding: clamp(10px, 2.4vh, 24px) clamp(14px, 1.5vw, 22px); }
+    .card img { display: block; width: clamp(36px, 8vh, 64px); height: clamp(36px, 8vh, 64px); margin-bottom: clamp(6px, 1.8vh, 18px); }
+    .card h3 { font-size: clamp(1.1rem, 1.5vw, 1.3rem); }
+    .card p { font-size: clamp(.88rem, 1.1vw, 1rem); }
+    .card .note { font-size: .82rem; }
+  }
+
+  /* Large monitors: scale the whole page up. */
+  @media (min-width: 1700px) and (min-height: 850px) {
+    html { font-size: 20px; }
+    main { max-width: 1640px; }
+    a.card { min-height: min(34vh, 380px); }
+    .card img { width: 80px; height: 80px; }
+    .card h3 { font-size: 1.3rem; }
+    .card p { font-size: .95rem; }
+  }
+
+  /* Very short or zoomed-in windows: names and icons only. */
+  @media (min-width: 640px) and (max-height: 560px), (min-width: 640px) and (max-width: 959px) and (max-height: 790px) {
+    .card p { display: none; }
+    a.card { display: grid; min-height: 0; align-content: center; align-items: center; }
+    .card img { grid-row: 1; }
+    .card img { width: 40px; height: 40px; margin: 0; }
+  }
   @media (prefers-reduced-motion: reduce) { a.card { transition: none; } a.card:hover { transform: none; } }
 </style>
 </head>
@@ -60,50 +108,65 @@
     <p>All the college apps in one place. Choose one to open it.</p>
   </header>
 
-  <h2>Student Data</h2>
-  <div class="grid">
-    <a class="card" href="https://telemachus.vercel.app">
-      <h3><img src="icons/telemachus.svg" alt="" width="40" height="40" class="plate">Telemachus</h3>
-      <p>The student register: entered once, carried forward every semester, with attendance, mentors and backlog lists.</p>
-      <span class="tag">Sign-in and approval needed</span>
-    </a>
-  </div>
+  <section class="exams">
+    <h2>Timetable and exams</h2>
+    <div class="cards">
+      <a class="card" href="https://timetable-studio-plus.vercel.app/">
+        <img src="icons/timetable-studio.svg" alt="" width="44" height="44">
+        <h3>Timetable Studio</h3>
+        <p>Clash-free timetables for the NEP four-year undergraduate structure.</p>
+      </a>
+      <a class="card" href="https://ourbee.github.io/hallmap/">
+        <img src="icons/hallmap.svg" alt="" width="44" height="44">
+        <h3>HallMap</h3>
+        <p>Exam seating arrangements, from top sheets to printable room sheets.</p>
+      </a>
+      <a class="card" href="https://ourbee.github.io/invigiroster/">
+        <img src="icons/invigiroster.svg" alt="" width="44" height="44">
+        <h3>InvigiRoster</h3>
+        <p>Fair invigilation duty rosters for exam centres. Works with HallMap.</p>
+      </a>
+    </div>
+  </section>
 
-  <h2>Teaching</h2>
-  <div class="grid">
-    <a class="card" href="https://quizzine.vercel.app">
-      <h3><img src="icons/quizzine.svg" alt="" width="40" height="40">Quizzine</h3>
-      <p>Quizzes, surveys and peer-reviewed writing, shared by link or QR code and marked on submission.</p>
-    </a>
-  </div>
+  <section class="students">
+    <h2>Student data</h2>
+    <div class="cards">
+      <a class="card" href="https://telemachus.vercel.app">
+        <img src="icons/telemachus.svg" alt="" width="44" height="44" class="plate">
+        <h3>Telemachus</h3>
+        <p>The student register: entered once, carried forward every semester, with attendance, mentors and backlog lists.</p>
+        <p class="note">Sign-in and approval needed</p>
+      </a>
+    </div>
+  </section>
 
-  <h2>Timetable and exams</h2>
-  <div class="grid">
-    <a class="card" href="https://timetable-studio-plus.vercel.app/">
-      <h3><img src="icons/timetable-studio.svg" alt="" width="40" height="40">Timetable Studio</h3>
-      <p>Clash-free timetables for the NEP four-year undergraduate structure.</p>
-    </a>
-    <a class="card" href="https://ourbee.github.io/hallmap/">
-      <h3><img src="icons/hallmap.svg" alt="" width="40" height="40">HallMap</h3>
-      <p>Exam seating arrangements, from top sheets to printable room sheets.</p>
-    </a>
-    <a class="card" href="https://ourbee.github.io/invigiroster/">
-      <h3><img src="icons/invigiroster.svg" alt="" width="40" height="40">InvigiRoster</h3>
-      <p>Fair invigilation duty rosters for exam centres. Works with HallMap.</p>
-    </a>
-  </div>
+  <section class="teaching">
+    <h2>Teaching</h2>
+    <div class="cards">
+      <a class="card" href="https://quizzine.vercel.app">
+        <img src="icons/quizzine.svg" alt="" width="44" height="44">
+        <h3>Quizzine</h3>
+        <p>Quizzes, surveys and peer-reviewed writing, shared by link or QR code and marked on submission.</p>
+      </a>
+    </div>
+  </section>
 
-  <h2>Reports and promotion</h2>
-  <div class="grid">
-    <a class="card" href="https://event-report-studio.vercel.app">
-      <h3><img src="icons/event-report-studio.svg" alt="" width="40" height="40">Event Report Studio</h3>
-      <p>Turns event notices, attendance sheets and photos into a formal report in Word and PDF.</p>
-    </a>
-    <a class="card" href="https://ourbee.github.io/cas-api-tracker/">
-      <h3><img src="icons/cas.svg" alt="" width="40" height="40">CAS API Tracker</h3>
-      <p>API score for CAS promotion in West Bengal Government-aided colleges, with evidence and dossier.</p>
-    </a>
-  </div>
+  <section class="reports">
+    <h2>Reports and promotion</h2>
+    <div class="cards">
+      <a class="card" href="https://event-report-studio.vercel.app">
+        <img src="icons/event-report-studio.svg" alt="" width="44" height="44">
+        <h3>Event Report Studio</h3>
+        <p>Turns event notices, attendance sheets and photos into a formal report in Word and PDF.</p>
+      </a>
+      <a class="card" href="https://ourbee.github.io/cas-api-tracker/">
+        <img src="icons/cas.svg" alt="" width="44" height="44">
+        <h3>CAS API Tracker</h3>
+        <p>API score for CAS promotion in West Bengal Government-aided colleges, with evidence and dossier.</p>
+      </a>
+    </div>
+  </section>
 
   <footer>Created by Ritwik Balo.</footer>
 </main>
